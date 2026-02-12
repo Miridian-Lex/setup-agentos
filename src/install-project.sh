@@ -13,30 +13,30 @@ BLUE='\033[0;34m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-print_success() { echo -e "${GREEN}✓${NC} $1"; }
-print_error() { echo -e "${RED}✗${NC} $1"; }
-print_info() { echo -e "${BLUE}ℹ${NC} $1"; }
-print_warn() { echo -e "${YELLOW}⚠${NC} $1"; }
+print_success() { echo -e "${GREEN}[OK]${NC} $1"; }
+print_error() { echo -e "${RED}[FAIL]${NC} $1"; }
+print_info() { echo -e "${BLUE}[INFO]${NC} $1"; }
+print_warn() { echo -e "${YELLOW}[WARNING]${NC} $1"; }
 
 usage() {
     echo "Usage: install-project.sh [OPTIONS] [PROJECT_DIR]"
     echo ""
     echo "Options:"
-    echo "  --profile PROFILE    Install with specific profile (e.g., rails, python)"
-    echo "  --commands-only      Update only commands, not standards"
-    echo "  --help              Show this help message"
+    echo " --profile PROFILE Install with specific profile (e.g., rails, python)"
+    echo " --commands-only Update only commands, not standards"
+    echo " --help Show this help message"
     echo ""
     echo "If PROJECT_DIR is not specified, uses current directory"
 }
 
 check_base_installation() {
-    if [ ! -d "$AGENT_OS_HOME" ]; then
+    if [! -d "$AGENT_OS_HOME" ]; then
         print_error "Agent OS base not found at $AGENT_OS_HOME"
         print_info "Install base first: bash src/install-base.sh"
         exit 1
     fi
 
-    if [ ! -f "$AGENT_OS_HOME/scripts/project-install.sh" ]; then
+    if [! -f "$AGENT_OS_HOME/scripts/project-install.sh" ]; then
         print_error "Project install script not found"
         print_info "Base installation may be corrupted"
         exit 1
@@ -48,13 +48,13 @@ check_base_installation() {
 verify_project_dir() {
     local project_dir="$1"
 
-    if [ ! -d "$project_dir" ]; then
+    if [! -d "$project_dir" ]; then
         print_error "Project directory does not exist: $project_dir"
         exit 1
     fi
 
     # Check if it's a git repository
-    if [ ! -d "$project_dir/.git" ]; then
+    if [! -d "$project_dir/.git" ]; then
         print_warn "Not a git repository (consider initializing: git init)"
     fi
 
@@ -96,19 +96,19 @@ verify_project_installation() {
     local errors=0
 
     # Check for agent-os directory
-    if [ ! -d "$project_dir/agent-os" ]; then
+    if [! -d "$project_dir/agent-os" ]; then
         print_error "agent-os/ directory not created"
         ((errors++))
     fi
 
     # Check for standards
-    if [ ! -d "$project_dir/agent-os/standards" ]; then
+    if [! -d "$project_dir/agent-os/standards" ]; then
         print_warn "standards/ directory not found"
         ((errors++))
     fi
 
     # Check for Claude Code commands
-    if [ ! -d "$project_dir/.claude/commands/agent-os" ]; then
+    if [! -d "$project_dir/.claude/commands/agent-os" ]; then
         print_warn ".claude/commands/agent-os/ not found"
         ((errors++))
     fi
@@ -126,7 +126,7 @@ show_available_profiles() {
     if [ -d "$AGENT_OS_HOME/profiles" ]; then
         print_info "Available profiles:"
         ls -1 "$AGENT_OS_HOME/profiles" 2>/dev/null | while read -r profile; do
-            echo "  - $profile"
+            echo " - $profile"
         done
         echo ""
     fi
@@ -186,10 +186,10 @@ main() {
 
     echo ""
     print_info "Agent OS commands available via Claude Code:"
-    echo "  /discover-standards"
-    echo "  /inject-standards"
-    echo "  /shape-spec"
-    echo "  /index-standards"
+    echo " /discover-standards"
+    echo " /inject-standards"
+    echo " /shape-spec"
+    echo " /index-standards"
     echo ""
 }
 
