@@ -13,10 +13,10 @@ BLUE='\033[0;34m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-print_success() { echo -e "${GREEN}✓${NC} $1"; }
-print_error() { echo -e "${RED}✗${NC} $1"; }
-print_info() { echo -e "${BLUE}ℹ${NC} $1"; }
-print_warn() { echo -e "${YELLOW}⚠${NC} $1"; }
+print_success() { echo -e "${GREEN}[OK]${NC} $1"; }
+print_error() { echo -e "${RED}[FAIL]${NC} $1"; }
+print_info() { echo -e "${BLUE}[INFO]${NC} $1"; }
+print_warn() { echo -e "${YELLOW}[WARNING]${NC} $1"; }
 
 check_prerequisites() {
     print_info "Checking prerequisites..."
@@ -45,7 +45,7 @@ install_base() {
     cd "$HOME"
     git clone "$AGENT_OS_REPO" agent-os
 
-    # Remove .git to prevent accidental commits to upstream
+    # Remove.git to prevent accidental commits to upstream
     print_info "Removing upstream git linkage..."
     rm -rf "$AGENT_OS_HOME/.git"
 
@@ -101,11 +101,11 @@ show_next_steps() {
     echo "Location: $AGENT_OS_HOME"
     echo ""
     echo "Next steps:"
-    echo "  1. Navigate to a project directory"
-    echo "  2. Run: $AGENT_OS_HOME/scripts/project-install.sh"
+    echo " 1. Navigate to a project directory"
+    echo " 2. Run: $AGENT_OS_HOME/scripts/project-install.sh"
     echo ""
     echo "Or use the wrapper:"
-    echo "  bash src/install-project.sh"
+    echo " bash src/install-project.sh"
     echo ""
 }
 

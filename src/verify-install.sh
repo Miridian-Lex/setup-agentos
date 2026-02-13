@@ -12,10 +12,10 @@ BLUE='\033[0;34m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-print_success() { echo -e "${GREEN}✓${NC} $1"; }
-print_error() { echo -e "${RED}✗${NC} $1"; }
-print_info() { echo -e "${BLUE}ℹ${NC} $1"; }
-print_warn() { echo -e "${YELLOW}⚠${NC} $1"; }
+print_success() { echo -e "${GREEN}[OK]${NC} $1"; }
+print_error() { echo -e "${RED}[FAIL]${NC} $1"; }
+print_info() { echo -e "${BLUE}[INFO]${NC} $1"; }
+print_warn() { echo -e "${YELLOW}[WARNING]${NC} $1"; }
 
 check_base() {
     echo "Checking Base Installation:"
@@ -131,9 +131,9 @@ show_summary() {
     echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
     if [ $base_status -eq 0 ]; then
-        echo -e "Base Installation:    ${GREEN}HEALTHY${NC}"
+        echo -e "Base Installation: ${GREEN}HEALTHY${NC}"
     else
-        echo -e "Base Installation:    ${RED}ISSUES FOUND${NC} ($base_status)"
+        echo -e "Base Installation: ${RED}ISSUES FOUND${NC} ($base_status)"
     fi
 
     if [ "$project_checked" = true ]; then
@@ -164,9 +164,9 @@ usage() {
     echo "Usage: verify-install.sh [OPTIONS] [PROJECT_DIR]"
     echo ""
     echo "Options:"
-    echo "  --base-only         Check only base installation"
-    echo "  --project-only      Check only project installation"
-    echo "  --help              Show this help message"
+    echo " --base-only Check only base installation"
+    echo " --project-only Check only project installation"
+    echo " --help Show this help message"
     echo ""
     echo "If PROJECT_DIR is not specified, uses current directory"
 }

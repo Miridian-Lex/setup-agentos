@@ -14,9 +14,9 @@ BLUE='\033[0;34m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-print_success() { echo -e "${GREEN}✓${NC} $1"; }
-print_error() { echo -e "${RED}✗${NC} $1"; }
-print_info() { echo -e "${BLUE}ℹ${NC} $1"; }
+print_success() { echo -e "${GREEN}[OK]${NC} $1"; }
+print_error() { echo -e "${RED}[FAIL]${NC} $1"; }
+print_info() { echo -e "${BLUE}[INFO]${NC} $1"; }
 
 # Check if Agent OS base is installed
 agentos_base_installed() {
@@ -67,9 +67,9 @@ agentos_status() {
 
     # Base installation
     if agentos_base_installed; then
-        echo -e "Base:    ${GREEN}Installed${NC} ($AGENT_OS_HOME)"
+        echo -e "Base: ${GREEN}Installed${NC} ($AGENT_OS_HOME)"
     else
-        echo -e "Base:    ${RED}Not Installed${NC}"
+        echo -e "Base: ${RED}Not Installed${NC}"
         echo ""
         print_info "Install with: lex --agentos-install-base"
         echo ""
@@ -177,12 +177,12 @@ if [ "${BASH_SOURCE[0]}" == "${0}" ]; then
             echo "Usage: lex-integration.sh <command> [args]"
             echo ""
             echo "Commands:"
-            echo "  status [dir]              Show Agent OS status"
-            echo "  install-base              Install Agent OS base"
-            echo "  install-project <dir>     Install Agent OS in project"
-            echo "  verify [dir]              Verify installations"
-            echo "  update-base               Update Agent OS base"
-            echo "  init [profile]            Initialize in current project"
+            echo " status [dir] Show Agent OS status"
+            echo " install-base Install Agent OS base"
+            echo " install-project <dir> Install Agent OS in project"
+            echo " verify [dir] Verify installations"
+            echo " update-base Update Agent OS base"
+            echo " init [profile] Initialize in current project"
             ;;
     esac
 fi
