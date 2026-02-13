@@ -21,7 +21,7 @@ print_warn() { echo -e "${YELLOW}[WARNING]${NC} $1"; }
 check_prerequisites() {
     print_info "Checking prerequisites..."
 
-    if! command -v git &> /dev/null; then
+    if ! command -v git &> /dev/null; then
         print_error "Git not found. Please install git first."
         exit 1
     fi
@@ -58,27 +58,27 @@ verify_installation() {
     local errors=0
 
     # Check directory exists
-    if [! -d "$AGENT_OS_HOME" ]; then
+    if [ ! -d "$AGENT_OS_HOME" ]; then
         print_error "Agent OS directory not found: $AGENT_OS_HOME"
         ((errors++))
     fi
 
     # Check key directories
     for dir in profiles scripts commands; do
-        if [! -d "$AGENT_OS_HOME/$dir" ]; then
+        if [ ! -d "$AGENT_OS_HOME/$dir" ]; then
             print_warn "Missing directory: $dir"
             ((errors++))
         fi
     done
 
     # Check key files
-    if [! -f "$AGENT_OS_HOME/config.yml" ]; then
+    if [ ! -f "$AGENT_OS_HOME/config.yml" ]; then
         print_warn "Missing config.yml"
         ((errors++))
     fi
 
     # Check project install script
-    if [! -f "$AGENT_OS_HOME/scripts/project-install.sh" ]; then
+    if [ ! -f "$AGENT_OS_HOME/scripts/project-install.sh" ]; then
         print_error "Missing project-install.sh"
         ((errors++))
     fi

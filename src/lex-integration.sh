@@ -5,7 +5,7 @@
 set -e
 
 # Source this file from lex or call functions directly
-SETUP_AGENTOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && cd.. && pwd)"
+SETUP_AGENTOS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && cd .. && pwd)"
 AGENT_OS_HOME="$HOME/agent-os"
 
 RED='\033[0;31m'
@@ -42,7 +42,7 @@ agentos_install_project() {
     shift
     local args=("$@")
 
-    if [! -d "$project_dir" ]; then
+    if [ ! -d "$project_dir" ]; then
         print_error "Project directory not found: $project_dir"
         return 1
     fi
@@ -98,7 +98,7 @@ agentos_status() {
 
 # Update Agent OS base installation
 agentos_update_base() {
-    if! agentos_base_installed; then
+    if ! agentos_base_installed; then
         print_error "Agent OS base not installed"
         print_info "Install first: lex --agentos-install-base"
         return 1
@@ -136,7 +136,7 @@ agentos_init_current_project() {
         return 0
     fi
 
-    if! agentos_base_installed; then
+    if ! agentos_base_installed; then
         print_error "Agent OS base not installed"
         print_info "Install base first: lex --agentos-install-base"
         return 1
